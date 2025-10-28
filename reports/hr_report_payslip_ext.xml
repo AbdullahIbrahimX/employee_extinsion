@@ -1,0 +1,197 @@
+<odoo>
+    <template id="report_payslip_ext" inherit_id="hr_payroll_community.report_payslip">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure">
+                        <div class="text-center mb-5">
+                            <h2>Salary Slip</h2>
+                        </div>
+                        <div class="row text-center mt-5">
+                            <div t-attf-class="#{'col-auto col-4 mw-100'} mb-2">
+                                <b>Employee Name:</b>
+                                <br/>
+                                <span t-field="o.employee_id"/>
+                                <br/>
+                                <br/>
+                                <b>Employee ID:</b>
+                                <br/>
+                                <span t-field="o.employee_id.barcode"/>
+                            </div>
+                            <div t-attf-class="#{'col-auto col-4 mw-100'} mb-2">
+                                <b>Period:</b>
+                                <br/>
+                                <span t-esc="o.date_to.strftime('%B %Y')"/>
+                                <br/>
+                                <br/>
+                                <b>ID/IQAMA:</b>
+                                <br/>
+                                <span t-field="o.employee_id.identification_id"/>
+                            </div>
+                            <div t-attf-class="#{'col-auto col-4 mw-100'} mb-2">
+                                <b>Work Location:</b>
+                                <br/>
+                                <span t-field="o.employee_id.company_id"/>
+                                <br/>
+                                <br/>
+                                <b>Job Position:</b>
+                                <br/>
+                                <span t-field="o.employee_id.job_id"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <table t-attf-class="table table-sm o_main_table table-borderless">
+                            <colgroup>
+                                <col style="width: 75%;"/>
+                                <col style="width: 25%;"/>
+                            </colgroup>
+                            <thead>
+                                <tr style="background-color: #808e9d;">
+                                    <th style="width: 75%; color: white;">Allowances</th>
+                                    <th style="width: 75%; color: white;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total" t-value="0"/>
+                                <tr t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'BASIC')"
+                                    t-as="line">
+                                    <t t-set="total" t-value="total + line.total"/>
+                                    <td>
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="line.total"/>
+                                    </td>
+
+                                </tr>
+                                <tr t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'ALW')"
+                                    t-as="line">
+                                    <t t-set="total" t-value="total + line.total"/>
+                                    <td>
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="line.total"/>
+                                    </td>
+                                </tr>
+                                <tr class="border-bottom">
+                                    <th>
+                                        Total
+                                    </th>
+                                    <th>
+                                        <span t-esc="total"/>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <t t-if="len(o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'Additions')) > 0">
+                            <table class="table table-sm o_main_table table-borderless">
+                                <colgroup>
+                                    <col style="width: 75%;"/>
+                                    <col style="width: 25%;"/>
+                                </colgroup>
+                                <thead>
+                                    <tr style="background-color: #808e9d;">
+                                        <th style="width: 75%; color: white;">Additions</th>
+                                        <th style="width: 25%; color: white;">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total" t-value="0"/>
+                                    <tr t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'Additions')"
+                                        t-as="line">
+                                        <t t-set="total" t-value="total + line.total"/>
+                                        <td>
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.total"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-bottom">
+                                        <th>
+                                            Total
+                                        </th>
+                                        <th>
+                                            <span t-esc="total"/>
+                                        </th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <br/>
+                        <t t-if="len(o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'DED')) > 0">
+                            <table class="table table-sm o_main_table table-borderless">
+                                <colgroup>
+                                    <col style="width: 75%;"/>
+                                    <col style="width: 25%;"/>
+                                </colgroup>
+                                <thead>
+                                    <tr style="background-color: #808e9d;">
+                                        <th style="width: 75%; color: white;">Deductions</th>
+                                        <th style="width: 25%; color: white;">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total" t-value="0"/>
+                                    <tr t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'DED')"
+                                        t-as="line">
+                                        <t t-set="total" t-value="total + line.total"/>
+
+                                        <td>
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-field="line.total"/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-bottom">
+                                        <th>
+                                            Total
+                                        </th>
+                                        <th>
+                                            <span t-esc="total"/>
+                                        </th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <table class="table table-sm o_main_table table-borderless">
+                            <thead>
+                                <tr class="border o_total"
+                                    t-foreach="o.line_ids.filtered(lambda line: line.appears_on_payslip and line.category_id.code == 'NET')"
+                                    t-as="line" style="background-color: #808e9d;">
+                                    <th style="color: white;">Net Salary</th>
+                                    <th style="color: white;">
+                                        <span t-field="line.total"/>
+                                        S.R
+                                    </th>
+                                </tr>
+                            </thead>
+                        </table>
+                        <div class="pt-5">
+                            <div class="my-5">
+                                <p>Signed By</p>
+                            </div>
+                            <hr/>
+                            <div class="row text-center text-muted">
+                                <div class="col-4">Name</div>
+                                <div class="col-4">Title</div>
+                                <div class="col-4">Date</div>
+                            </div>
+                            <br/>
+                            <p class="text-center text-muted">
+                                This is a System Generated Payslip therefore signature is not mandatory.
+                                The information contained herein is confidential and intended only for the
+                                use of the
+                                named person.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,206 @@
+<odoo>
+    <record id="hr_contract_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.view.form.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='hr_responsible_id']" position="after">
+                <field name="tp_status" invisible="True"/>
+                <field name="tp_status_text" widget="badge" decoration-warning="tp_status == True" decoration-info="tp_status == False"/>
+                <field name="yos_date_desc" invisible="tp_status == True"/>
+                <field name="tp_date_desc" invisible="tp_status == False"/>
+                <button name="action_open_trial_config" string="Trial Config" type="object" class="btn-primary" invisible="tp_status == False"/>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="after">
+
+
+                <field name="x_contract_vcation_type"/>
+                <field name="x_commercial_registration"/>
+                <field name="x_assigned_company"/>
+                <field name="r_name"/>
+                <field name="r_branch"/>
+                <field name="r_Qiwa_NO"/>
+                <field name="r_GOSI_NO" readonly="1"/>
+                <field name="r_700_NO" readonly="1"/>
+
+            </xpath>
+            <xpath expr="//group[@name='salary']" position="replace"/>
+            <xpath expr="//group[@name='allowances']" position="replace">
+                <group string="Package" name="allowances">
+
+                    <label for="wage">Basic</label>
+                    <div class="o_row">
+                        <field name="wage" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+
+                    <label for="x_Housing_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Housing_Allowance" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Eligible_Housing_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Eligible_Housing_Allowance" nolabel="1" readonly="state != 'draft'"/>
+                    </div>
+
+                    <label for="x_Transport_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Transport_Allowance" nolabel="1"
+                               readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+
+                    <label for="x_Eligible_Transport_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Eligible_Transport_Allowance" nolabel="1" readonly="state != 'draft'"/>
+                    </div>
+
+                    <label for="x_Food_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Food_Allowance" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Mobile_Allowances"/>
+                    <div class="o_row">
+                        <field name="x_Mobile_Allowances" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Self_Car_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Self_Car_Allowance" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Part_Time"/>
+                    <div class="o_row">
+                        <field name="x_Part_Time" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="other_allowance"/>
+                    <div class="o_row">
+                        <field name="other_allowance" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="gross"/>
+                    <div class="o_row">
+                        <field name="gross" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='allowances']" position="after">
+                <group string="Expenses" name="Expenses">
+                    <label for="x_Iqama_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Iqama_Benefit" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Air_Ticket_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Air_Ticket_Benefit" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Medical_inc_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Medical_inc_Benefit" nolabel="1" readonly="state != 'draft'"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Vaction_Cost"/>
+                    <div class="o_row">
+                        <field name="x_Vaction_Cost" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_EOS"/>
+                    <div class="o_row">
+                        <field name="x_EOS" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="gosi"/>
+                    <div class="o_row">
+                        <field name="gosi" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="company_gosi"/>
+                    <div class="o_row">
+                        <field name="company_gosi" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="c2c"/>
+                    <div class="o_row">
+                        <field name="c2c" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='other']" position="before">
+                <page string="Package Configuration" name="pacakge" invisible="state == 'draft'" groups="hr_contract.group_hr_contract_manager">
+
+                    <header>
+                        <button name="action_add_config"
+                                string="Add Configuration"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button name="action_show_history"
+                                string="Increment History"
+                                class="oe_highlight"
+                                type="object"
+                                invisible="their_no_history"/>
+                        <field name="show_difference_only" widget="boolean_toggle" invisible="their_no_history"/>
+                    </header>
+
+                    <group string="Last increment">
+                        <field name="their_no_history" invisible="1"/>
+                        <field name="last_package_history" colspan="2" readonly="1" nolabel="1" widget="one2many">
+
+                            <tree string="Last Increment" decoration-danger="difference &lt; 0"
+                                  decoration-success="difference &gt; 0">
+                                <field name="date"/>
+                                <field name="package_line"/>
+                                <field name="currency_id" column_invisible="True"/>
+                                <field name="old_value"/>
+                                <field name="new_value"/>
+                                <field name="difference"/>
+                            </tree>
+
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='other']" position="before">
+                <page string="GOSI Configuration" name="GOSI" invisible="state == 'draft'" groups="hr_contract.group_hr_contract_manager">
+                    <group string="GOSI Configurations">
+                        <field name="gosi_config_type" />
+                        <field name="gosi_perc" readonly="1"/>
+                        <field name="gosi_config_subscription" />
+                    </group>
+                </page>
+                <page string="Cost Allocation" name="ho_cost" invisible="state == 'draft'" groups="hr_contract.group_hr_contract_manager">
+                    <group string="Cost Allocation">
+                        <field name="cost_alloc_market" />
+                        <field name="cost_alloc_mfi" />
+                        <field name="cost_alloc_mfc" />
+                        <field name="cost_alloc_water" />
+                        <field name="cost_alloc_holding" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_contract_package_tracker_view_tree" model="ir.ui.view">
+        <field name="name">hr.contract.package.tracker.tree</field>
+        <field name="model">hr.contract.package.tracker</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" duplicate="0"
+                  decoration-danger="difference &lt; 0" decoration-success="difference &gt; 0">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="date"/>
+                <field name="package_line"/>
+                <field name="old_value"/>
+                <field name="new_value"/>
+                <field name="difference"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

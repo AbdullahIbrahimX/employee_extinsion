@@ -1,0 +1,55 @@
+ body {
+     color: #808e9d
+}
+
+h2 {
+     color: #808e9d
+}
+
+ .column-divider {
+     position: relative;
+}
+ .column-divider::after {
+     content: '';
+     position: absolute;
+     top: 50%;
+     right: 70%;
+     transform: translateY(-50%);
+     height: 120%;
+    /* This makes the line shorter than the full height */
+     width: 3px;
+     background-color: #808e9d;
+}
+ .col-75 {
+     width: 75%;
+}
+ .col-25 {
+     width: 25%;
+}
+ p {
+     margin: 0
+}
+ .custom-table th {
+     padding-left: 35px;
+     background-color: #808e9d;
+    /* Dark blue background */
+     color: white;
+    /* White text */
+     border-bottom: 2px solid black;
+     border-top: 2px solid black;
+}
+ .grand-table th {
+     background-color: #808e9d;
+    /* Dark blue background */
+     color: white;
+    /* White text */
+     border-bottom: 2px solid black;
+     border-top: 2px solid black;
+}
+/* Custom table body style */
+ .custom-table tbody td {
+     padding-left: 35px;
+     color: #808e9d;
+    /* Dark grayish blue text */
+     border-bottom: 2px solid black;
+}

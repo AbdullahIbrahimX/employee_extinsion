@@ -1,0 +1,25 @@
+<odoo>
+    <record id="view_hr_extend_trial_wizard" model="ir.ui.view">
+        <field name="name">Trial Period config Wizard</field>
+        <field name="model">hr.contract.trial.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Trial Period Configurator">
+                <group>
+                    <field name="new_date"/>
+                </group>
+                <footer>
+                    <button name="action_extend_date" string="Confirm" type="object" class="btn-primary" confirm="Are you Sure to Extend the Trial Period ?"/>
+                    <button name="action_toggle_state" string="Toggle State" type="object" class="btn-secondary" confirm="Are you Sure to End the Trial Period ?"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_extend_trial_wizard" model="ir.actions.act_window">
+        <field name="name">Trial Period config Wizard Window</field>
+        <field name="res_model">hr.contract.trial.config.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+{
+    "name": "Employee Extension",
+    "version": "1.0",
+    "depends": ["base", "hr", "hr_contract", "hr_payroll_community"],
+    "assets": {
+        "web.assets_backend": [
+            "employee_extinsion/static/src/JS/show_dialog.js",
+        ],
+    },
+    "data": [
+        "security/ir.model.access.csv",
+        "views/hr_contract_emp_ext_views.xml",
+        "views/hr_file_emp_view.xml",
+        "views/hr_search_view_update.xml",
+        "views/hr_payslip_patch_ext.xml",
+        "views/hr_transfer_view.xml",
+        "views/hr_manager_views.xml",
+        "views/control_menu_itesms.xml",
+        "views/account_invoice_ext.xml",
+        # 'views/attendance_gantt_chart.xml',
+        "views/res_config_settings_views.xml",
+        "wizard/hr_configure_package.xml",
+        "wizard/hr_trial_period.xml",
+        "wizard/hr_payslip_batch_import.xml",
+        "wizard/hr_departure_wizard.xml",
+        # 'views/company_ext.xml',
+        "reports/hr_report_payslip_ext.xml",
+        "data/hr_transfer_data.xml",
+        "data/hr_employee_cron.xml",
+    ],
+    "installable": True,
+}

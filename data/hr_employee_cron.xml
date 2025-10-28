@@ -1,0 +1,34 @@
+<odoo>
+    <record id="ir_cron_hr_employee_transfer_execution" model="ir.cron">
+        <field name="name">Execute Approved Employee Transfers</field>
+        <field name="model_id" ref="model_hr_employee_transfer"/>
+        <field name="state">code</field>
+        <field name="code">model.execute_transfer()</field>
+        <field name="active">True</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="ir_cron_hr_employee_trial_notify" model="ir.cron">
+        <field name="name">HR Contract: Trial Period Notify</field>
+        <field name="model_id" ref="model_hr_contract"/>
+        <field name="state">code</field>
+        <field name="code">model.notify_trial_end()</field>
+        <field name="active">True</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="ir_cron_hr_employee_trial_update" model="ir.cron">
+        <field name="name">HR Contract: Trial Period Update State</field>
+        <field name="model_id" ref="model_hr_contract"/>
+        <field name="state">code</field>
+        <field name="code">model.update_trial_in_records()</field>
+        <field name="active">False</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>

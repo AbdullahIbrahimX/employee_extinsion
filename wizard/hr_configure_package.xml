@@ -1,0 +1,111 @@
+<odoo>
+    <record id="hr_contract_increase_form" model="ir.ui.view">
+        <field name="name">hr.contract.increase.view.form</field>
+        <field name="model">hr.contract.increase.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Salary Increase">
+                <field name="contract_id" invisible="1"/>
+                <group string="Package" name="allowances">
+                    <label for="wage"/>
+                    <div class="o_row">
+                        <field name="wage" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+
+                    <label for="x_Housing_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Housing_Allowance" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Eligible_Housing_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Eligible_Housing_Allowance" nolabel="1"/>
+                    </div>
+
+                    <label for="x_Transport_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Transport_Allowance" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+
+                    <label for="x_Eligible_Transport_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Eligible_Transport_Allowance" nolabel="1"/>
+                    </div>
+
+                    <label for="x_Food_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Food_Allowance" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Mobile_Allowances"/>
+                    <div class="o_row">
+                        <field name="x_Mobile_Allowances" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Self_Car_Allowance"/>
+                    <div class="o_row">
+                        <field name="x_Self_Car_Allowance" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Part_Time"/>
+                    <div class="o_row">
+                        <field name="x_Part_Time" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="other_allowance"/>
+                    <div class="o_row">
+                        <field name="other_allowance" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="gross"/>
+                    <div class="o_row">
+                        <field name="gross" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+
+                    <label for="old_gross"/>
+                    <div class="o_row">
+                        <field name="old_gross" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="percentage"/>
+                    <div class="o_row">
+                        <field name="percentage" nolabel="1" widget="percentage"/>
+                        <span>/ month</span>
+                    </div>
+
+                </group>
+                <group string="Expenses" name="Expenses">
+                    <label for="x_Iqama_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Iqama_Benefit" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Air_Ticket_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Air_Ticket_Benefit" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="x_Medical_inc_Benefit"/>
+                    <div class="o_row">
+                        <field name="x_Medical_inc_Benefit" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+
+                </group>
+                <footer>
+                    <button name="action_increase" string="Submit" type="object"/>
+                    <button name="action_cancel" string="Cancel" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="configure_package_wizard_action" model="ir.actions.act_window">
+        <field name="name">configure package</field>
+        <field name="res_model">hr.contract.increase.wizard</field>
+        <field name="target">new</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

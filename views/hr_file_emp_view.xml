@@ -1,0 +1,35 @@
+<odoo>
+
+    <record id="hr_employee_file_remove" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.remove</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//separator[@name='has_work_permit']" position="replace"/>
+            <xpath expr="//field[@name='visa_no']" position="replace"/>
+            <xpath expr="//field[@name='permit_no']" position="replace"/>
+            <xpath expr="//field[@name='work_permit_expiration_date']" position="replace"/>
+            <xpath expr="//field[@name='visa_expire']" position="replace"/>
+            <xpath expr="//field[@name='has_work_permit']" position="replace"/>
+            <xpath expr="//field[@name='ssnid']" position="replace"/>
+            <xpath expr="//field[@name='place_of_birth']" position="replace"/>
+            <xpath expr="//field[@name='country_of_birth']" position="replace"/>
+            <xpath expr="//label[@for='km_home_work']" position="replace"/>
+            <xpath expr="//div[@name='div_km_home_work']" position="replace"/>
+            <xpath expr="//field[@name='private_car_plate']" position="replace"/>
+            <xpath expr="//label[@for='private_street']" position="replace"/>
+            <xpath expr="//div[contains(@class, 'o_address_format')]" position="replace"/>
+            <xpath expr="//field[@name='bank_account_id']" position="after">
+                <field name="selected_bank_name"/>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="options">{'no_quick_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="domain">[('department_id','=',department_id)]</attribute>
+                <attribute name="options">{'no_quick_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

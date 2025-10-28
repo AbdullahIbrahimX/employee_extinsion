@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_contract.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='work_permit_notice_period']" position="after">
+                    <setting string="Percentage for the New System IN GOSI 1446" id="gosi_new_perc"
+                        title="Percentage for the New System IN GOSI 1446">
+                        <field name="gosi_new_perc" class="w-25"/><span>%%</span>
+                    </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
